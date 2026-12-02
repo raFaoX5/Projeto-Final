@@ -1,0 +1,77 @@
+:root {
+  --fundo: #f4f6f8;
+  --superficie: #ffffff;
+  --texto: #1f2933;
+  --suave: #667085;
+  --borda: #d9dee5;
+  --primaria: #2563eb;
+  --perigo: #c62828;
+  --sucesso: #1b7f4b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); }
+
+.app { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.cabecalho { margin-bottom: 1.5rem; }
+.cabecalho h1 { margin: 0; }
+.cabecalho p { margin: 0.25rem 0 1rem; color: var(--suave); }
+
+.conteudo { display: grid; grid-template-columns: 320px 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .conteudo { grid-template-columns: 1fr; } }
+
+.usuario-bar, .formulario, .regiao-lista {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 1rem;
+}
+.usuario-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.usuario-novo { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; font-weight: 600; }
+input, select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+.formulario { display: flex; flex-direction: column; gap: 0.8rem; }
+.formulario h2, .regiao-lista h2 { margin: 0; font-size: 1.15rem; }
+.formulario-acoes { display: flex; gap: 0.5rem; }
+
+button {
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--primaria);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.secundario { background: #e5e9f0; color: var(--texto); }
+button.perigo { background: var(--perigo); }
+
+.busca { margin: 0.8rem 0; }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.cartao { border: 1px solid var(--borda); border-radius: 8px; padding: 0.8rem 1rem; }
+.cartao-topo { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.cartao h3 { margin: 0; font-size: 1.05rem; }
+.cartao p { margin: 0.3rem 0 0; }
+.cartao-limite { color: var(--texto); }
+.cartao-id { color: var(--suave); font-size: 0.8rem; word-break: break-all; }
+.cartao-acoes { display: flex; gap: 0.5rem; margin-top: 0.7rem; }
+
+.selo { font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; }
+.selo-despesa { background: #fde8e8; color: var(--perigo); }
+.selo-receita { background: #e3f5ec; color: var(--sucesso); }
+
+.mensagem { margin: 0.5rem 0; color: var(--suave); }
+.mensagem.erro { color: var(--perigo); }
+.mensagem.sucesso { color: var(--sucesso); }
